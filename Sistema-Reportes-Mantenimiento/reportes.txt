@@ -1,0 +1,17 @@
+REPORTE GENERAL DE MANTENIMIENTO
+=================================
+
+ID: 1
+Nombre del técnico: ANAKIN SKYWALKER
+Fecha: 03/12/2026
+Descripción del problema: Falla al imprimir, la impresora no responde
+Solución aplicada: Canbio de laser, esta defectuoso
+Costo estimado: $3000.00
+------------------------------------
+ID: 2
+Nombre del técnico: Mace Windu
+Fecha: 03/12/2026
+Descripción del problema: Falla de en la computadora
+Solución aplicada: Instalacion de antivirus y eliminacion de los mismos
+Costo estimado: $200.00
+------------------------------------
