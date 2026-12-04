@@ -5,9 +5,17 @@ import com.sistema.registro.vacunacion.app.core.RegistroVacunacion;
 
 import java.util.Scanner;
 
+/**
+ * Clase principal del sistema de registro de vacunación.
+ * Presenta un menú interactivo y dirige las operaciones al gestor de vacunación.
+ */
 public class Principal {
 
-
+    /**
+     * Inicia el programa, muestra el menú y procesa las opciones hasta que
+     * el usuario selecciona la opción de salir.
+     *
+     */
     public static void main(String[] args) {
 
         Scanner teclado = new Scanner(System.in);
@@ -23,6 +31,9 @@ public class Principal {
         teclado.close();
     }
 
+    /**
+     * Muestra en la consola las opciones disponibles del sistema.
+     */
     private static void menuSistema() {
         System.out.println("=============================================");
         System.out.println("Sistema de Registro de Vacunación");
@@ -36,6 +47,11 @@ public class Principal {
         System.out.print("Opción: ");
     }
 
+    /**
+     * Lee la opción seleccionada por el usuario y ejecuta la operación
+     * correspondiente del gestor de vacunación.
+     *
+     */
     private static int opcionesMenu(Scanner teclado, GestorVacunacion gestor) {
         int opcion;
         opcion = teclado.nextInt();
@@ -85,8 +101,5 @@ public class Principal {
         }
         return opcion;
     }
-
-
-
 
 }

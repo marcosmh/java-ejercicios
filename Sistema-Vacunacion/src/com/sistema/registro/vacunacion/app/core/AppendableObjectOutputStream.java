@@ -6,20 +6,41 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Permite agregar objetos de registro a un archivo de datos existente sin
+ * escribir nuevamente la cabecera estándar de ObjectOutputStream.
+ */
 public class AppendableObjectOutputStream extends ObjectOutputStream {
 
+    /**
+     * Crea el flujo de salida y escribe una cabecera compatible con el flujo
+     * de salida del archivo al que se conectará.
+     *
+     */
     public AppendableObjectOutputStream(OutputStream out)
             throws IOException {
         super(out);
     }
 
+    /**
+     * Omite la escritura de una cabecera nueva al abrir un flujo para continuar
+     * en un archivo que ya contiene registros serializados.
+     *
+     */
     @Override
     protected void writeStreamHeader() throws IOException {
         reset();
     }
 
+    /** Nombre del archivo que almacena los registros de vacunación. */
     private static final String ARCHIVO = "vacunados.dat";
 
+    /**
+     * Guarda un registro de vacunación en el archivo de datos.
+     * Si el archivo no existe, lo crea con una cabecera válida; si ya existe,
+     * agrega el nuevo objeto sin sobrescribir los registros anteriores.
+     *
+     */
     public void registrar(RegistroVacunacion registro) {
 
         File archivo = new File(ARCHIVO);
@@ -40,6 +61,10 @@ public class AppendableObjectOutputStream extends ObjectOutputStream {
         }
     }
 
+    /**
+     * Lee todos los registros almacenados y los muestra en la consola.
+     * Cuando se alcanza el final del archivo, la lectura termina.
+     */
     public void mostrarRegistros() {
         File archivo = new File(ARCHIVO);
 
@@ -62,6 +87,12 @@ public class AppendableObjectOutputStream extends ObjectOutputStream {
         }
     }
 
+    /**
+     * Busca un registro por CURP sin distinguir entre mayúsculas y minúsculas.
+     * Muestra el registro encontrado y deja de buscar después de la primera
+     * coincidencia.
+     *
+     */
     public void buscarPorCurp(String curp) {
 
         File archivo = new File(ARCHIVO);
@@ -95,6 +126,10 @@ public class AppendableObjectOutputStream extends ObjectOutputStream {
         }
     }
 
+    /**
+     * Exporta todos los registros almacenados a un archivo de texto llamado
+     * 
+     */
     public void exportarReporte() {
 
         File archivo = new File(ARCHIVO);
@@ -128,6 +163,10 @@ public class AppendableObjectOutputStream extends ObjectOutputStream {
         }
     }
 
+    /**
+     * Crea una copia de respaldo del archivo de vacunación.
+     * El nombre incluye la fecha actual en formato {@code aaaaMMdd}.
+     */
     public void crearRespaldo() {
 
         try {

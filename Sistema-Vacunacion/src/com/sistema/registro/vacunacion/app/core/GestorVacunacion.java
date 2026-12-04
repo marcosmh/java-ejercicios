@@ -6,10 +6,20 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Administra los registros de vacunación almacenados en el archivo vacunados.dat.
+ * Permite registrar, consultar, buscar, exportar y respaldar la información.
+ */
 public class GestorVacunacion {
 
+    /** Nombre del archivo que contiene los registros de vacunación. */
     private static final String ARCHIVO = "vacunados.dat";
 
+    /**
+     * Guarda un registro de vacunación en el archivo de datos.
+     * Crea el archivo si aún no existe o agrega el registro si ya contiene datos.
+     *
+     */
     public void registrar(RegistroVacunacion registro) {
 
         File archivo = new File(ARCHIVO);
@@ -33,6 +43,10 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Lee y muestra en la consola todos los registros almacenados.
+     * Finaliza la lectura al alcanzar el final del archivo.
+     */
     public void mostrarRegistros() {
 
         File archivo = new File(ARCHIVO);
@@ -56,6 +70,11 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Busca un registro por CURP sin distinguir mayúsculas de minúsculas.
+     * Muestra el primer registro coincidente y termina la búsqueda.
+     *
+     */
     public void buscarPorCurp(String curp) {
 
         File archivo = new File(ARCHIVO);
@@ -89,6 +108,10 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Exporta todos los registros de vacunación al archivo de texto reporte.txt.
+     * El archivo incluye un encabezado y los datos de cada registro.
+     */
     public void exportarReporte() {
 
         File archivo = new File(ARCHIVO);
@@ -119,6 +142,10 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Crea una copia del archivo de registros con la fecha actual en su nombre,
+     * por ejemplo: respaldo_vacunados_20261203.dat.
+     */
     public void crearRespaldo() {
 
         try {
