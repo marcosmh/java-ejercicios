@@ -3,7 +3,7 @@ package com.control.acceso.edificio.app.modelo;
 import com.control.acceso.edificio.app.exceptions.DatosInvalidosException;
 
 import java.time.LocalTime;
-import java.util.Set;
+import java.util.List;
 
 public class Usuario {
 
@@ -11,12 +11,12 @@ public class Usuario {
     private final String nombre;
     private final LocalTime horaInicio;
     private final LocalTime horaFin;
-    private final Set<String> areasPermitidas;
+    private final List<String> areasPermitidas;
 
     private boolean activo;
     private int intentosFallidos;
 
-    public Usuario(String id, String nombre, LocalTime horaInicio, LocalTime horaFin, Set<String> areasPermitidas) throws DatosInvalidosException {
+    public Usuario(String id, String nombre, LocalTime horaInicio, LocalTime horaFin, List<String> areasPermitidas) throws DatosInvalidosException {
         if (id == null || id.isBlank()) {
             throw new DatosInvalidosException("El ID es obligatorio.");
         }
@@ -37,7 +37,7 @@ public class Usuario {
         this.nombre = nombre.trim();
         this.horaInicio = horaInicio;
         this.horaFin = horaFin;
-        this.areasPermitidas = Set.copyOf(areasPermitidas);
+        this.areasPermitidas = List.copyOf(areasPermitidas);
         this.activo = true;
         this.intentosFallidos = 0;
     }
@@ -87,7 +87,7 @@ public class Usuario {
         return horaFin;
     }
 
-    public Set<String> getAreasPermitidas() {
+    public List<String> getAreasPermitidas() {
         return areasPermitidas;
     }
 

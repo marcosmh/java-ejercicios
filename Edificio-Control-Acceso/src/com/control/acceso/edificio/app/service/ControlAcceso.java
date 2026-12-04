@@ -12,6 +12,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +22,7 @@ public class ControlAcceso {
     private static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    private final Map<String, Usuario> usuarios = new LinkedHashMap<>();
+    private final Map<String, Usuario> usuarios = new HashMap<>();
     private final List<RegistroAcceso> historial;
 
     public ControlAcceso() {

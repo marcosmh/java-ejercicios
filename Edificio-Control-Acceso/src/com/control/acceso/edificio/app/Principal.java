@@ -10,6 +10,7 @@ import com.control.acceso.edificio.app.service.ControlAcceso;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -94,11 +95,11 @@ public class Principal {
 
         System.out.print("Áreas permitidas separadas por coma ");
         System.out.print("(ej. RECEPCION,PISO1,PISO2,PISO3,PISO4,PISO5,ALBERCA,AREA_COMUN): ");
-        Set<String> areas = Arrays.stream(scanner.nextLine().split(","))
+        List<String> areas = Arrays.stream(scanner.nextLine().split(","))
                 .map(String::trim)
                 .filter(s -> !s.isBlank())
                 .map(s -> s.toUpperCase().replace(' ', '_'))
-                .collect(Collectors.toSet());
+                .collect(Collectors.toList());
 
         Usuario usuario = new Usuario(id, nombre, inicio, fin, areas);
         control.registrarUsuario(usuario);
