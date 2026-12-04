@@ -1,0 +1,26 @@
+===== REPORTE DE VACUNACIÓN =====
+
+
+CURP: ABCD850412HT1234567
+Nombre: Anakin Skywalker DeathStar
+Edad: 40
+Vacuna: Influenza
+---------------------------
+
+CURP: Mace Windu Black
+Nombre: Mace Windu Black
+Edad: 45
+Vacuna: Covid
+---------------------------
+
+CURP: ABCD900516HT12345678
+Nombre: Anakin Skywalker DeathStar
+Edad: 40
+Vacuna: Influenza
+---------------------------
+
+CURP: DCBA990920HT12345679
+Nombre: Mace Windu Black
+Edad: 45
+Vacuna: Covid
+---------------------------
