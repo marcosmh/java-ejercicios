@@ -24,47 +24,8 @@ public class Principal {
 
         do {
 
-            opcion = menuOpciones(teclado);
-
-            switch (opcion) {
-
-                case 1:
-                    System.out.print("CURP: ");
-                    String curp = teclado.nextLine();
-
-                    System.out.print("Nombre completo: ");
-                    String nombre = teclado.nextLine();
-
-                    System.out.print("Edad: ");
-                    int edad = teclado.nextInt();
-                    teclado.nextLine();
-
-                    System.out.print("Tipo de vacuna: ");
-                    String vacuna = teclado.nextLine();
-
-                    RegistroVacunacion r = new RegistroVacunacion(curp, nombre, edad, vacuna);
-                    gestor.registrar(r);
-                    break;
-                case 2:
-                    gestor.mostrarRegistros();
-                    break;
-                case 3:
-                    System.out.print("CURP a buscar: ");
-                    String buscar = teclado.nextLine();
-                    gestor.buscarPorCurp(buscar);
-                    break;
-                case 4:
-                    gestor.exportarReporte();
-                    break;
-                case 5:
-                    gestor.crearRespaldo();
-                    break;
-                case 6:
-                    System.out.println("Programa finalizado.");
-                    break;
-                default:
-                    System.out.println("Opcion invalida.");
-            }
+            menuSistema();
+            opcion = opcionesMenu(teclado, gestor);
 
         } while (opcion != 6);
 
@@ -72,13 +33,9 @@ public class Principal {
     }
 
     /**
-     * Muestra las opciones del menu y obtiene la seleccion del usuario.
-     *
-     * @param teclado lector usado para obtener la opcion
-     * @return numero de opcion seleccionado
+     * Muestra en la consola las opciones disponibles del sistema.
      */
-    private static int menuOpciones(Scanner teclado) {
-        int opcion;
+    private static void menuSistema() {
         System.out.println("\n==============================");
         System.out.println(" SISTEMA DE VACUNACION");
         System.out.println("==============================");
@@ -89,9 +46,61 @@ public class Principal {
         System.out.println("5. Crear respaldo");
         System.out.println("6. Salir");
         System.out.print("Opcion: ");
+    }
 
+    /**
+     * Lee la opcion seleccionada y ejecuta la operacion correspondiente.
+     *
+     * @param teclado lector utilizado para obtener los datos ingresados por el usuario
+     * @param gestor administrador encargado de procesar los registros de vacunacion
+     * @return opcion seleccionada por el usuario
+     */
+    private static int opcionesMenu(Scanner teclado, GestorVacunacion gestor) {
+        int opcion;
         opcion = teclado.nextInt();
         teclado.nextLine();
+
+        switch (opcion) {
+
+            case 1:
+                System.out.print("CURP: ");
+                String curp = teclado.nextLine();
+
+                System.out.print("Nombre completo: ");
+                String nombre = teclado.nextLine();
+
+                System.out.print("Edad: ");
+                int edad = teclado.nextInt();
+                teclado.nextLine();
+
+                System.out.print("Tipo de vacuna: ");
+                String vacuna = teclado.nextLine();
+
+                RegistroVacunacion r = new RegistroVacunacion(curp, nombre, edad, vacuna);
+                gestor.registrar(r);
+                break;
+            case 2:
+                gestor.mostrarRegistros();
+                break;
+            case 3:
+                System.out.print("CURP a buscar: ");
+                String buscar = teclado.nextLine();
+                gestor.buscarPorCurp(buscar);
+                break;
+            case 4:
+                gestor.exportarReporte();
+                break;
+            case 5:
+                gestor.crearRespaldo();
+                break;
+            case 6:
+                System.out.println("Programa finalizado.");
+                break;
+            default:
+                System.out.println("Opcion invalida.");
+        }
         return opcion;
     }
+
+
 }
