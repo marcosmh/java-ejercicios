@@ -5,8 +5,16 @@ import com.sistema.registro.vacunacion.app.core.RegistroVacunacion;
 
 import java.util.Scanner;
 
+/**
+ * Contiene el punto de entrada y el menu de la aplicacion de registro de vacunacion.
+ */
 public class Principal {
 
+    /**
+     * Inicia el sistema y procesa las opciones seleccionadas por el usuario.
+     *
+     * @param args argumentos de linea de comandos
+     */
     public static void main(String[] args) {
 
         Scanner teclado = new Scanner(System.in);
@@ -63,6 +71,12 @@ public class Principal {
         teclado.close();
     }
 
+    /**
+     * Muestra las opciones del menu y obtiene la seleccion del usuario.
+     *
+     * @param teclado lector usado para obtener la opcion
+     * @return numero de opcion seleccionado
+     */
     private static int menuOpciones(Scanner teclado) {
         int opcion;
         System.out.println("\n==============================");

@@ -8,10 +8,18 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Gestiona el registro, consulta, exportacion y respaldo de vacunaciones.
+ */
 public class GestorVacunacion {
 
     private static final String ARCHIVO = "vacunados.dat";
 
+    /**
+     * Valida y registra una vacunacion si la CURP no esta registrada.
+     *
+     * @param registro datos de la vacunacion que se desea registrar
+     */
     public void registrar(RegistroVacunacion registro) {
 
         try {
@@ -29,6 +37,12 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Verifica que el registro contenga los datos obligatorios.
+     *
+     * @param r registro que se debe validar
+     * @throws DatosInvalidosException si falta algun dato obligatorio o es invalido
+     */
     private void validarRegistro(RegistroVacunacion r) throws DatosInvalidosException {
 
         if (r.getCurp() == null || r.getCurp().trim().isEmpty()) {
@@ -48,6 +62,11 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Guarda un registro en el archivo de vacunados.
+     *
+     * @param registro datos de la vacunacion que se almacenaran
+     */
     public void guardarRegistro(RegistroVacunacion registro) {
         File archivo = new File(ARCHIVO);
         try {
@@ -72,6 +91,9 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Muestra por consola todos los registros almacenados.
+     */
     public void mostrarRegistros() {
 
         File archivo = new File(ARCHIVO);
@@ -98,6 +120,12 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Comprueba si una CURP ya existe en el archivo.
+     *
+     * @param curp CURP que se desea buscar
+     * @return true si la CURP existe; false en caso contrario
+     */
     private boolean existeCurp(String curp) {
 
         File archivo = new File(ARCHIVO);
@@ -122,6 +150,11 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Busca un registro por CURP y lo muestra por consola.
+     *
+     * @param curp CURP del registro que se desea encontrar
+     */
     public void buscarPorCurp(
             String curp) {
 
@@ -157,6 +190,9 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Exporta todos los registros a un archivo de texto llamado reporte.txt.
+     */
     public void exportarReporte() {
 
         File archivo = new File(ARCHIVO);
@@ -186,6 +222,9 @@ public class GestorVacunacion {
         }
     }
 
+    /**
+     * Crea una copia de respaldo del archivo con la fecha actual.
+     */
     public void crearRespaldo() {
 
         try {
