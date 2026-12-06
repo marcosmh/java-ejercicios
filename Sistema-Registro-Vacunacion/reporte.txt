@@ -1,0 +1,14 @@
+=================================
+REPORTE DE VACUNACION
+=================================
+
+CURP: ABCD1234567890
+Nombre: Anakin Skywalker
+Edad: 40
+Vacuna: Covid
+--------------------------------
+CURP: DCBA1234567890
+Nombre: Yoda Verde
+Edad: 80
+Vacuna: Influenza
+--------------------------------
