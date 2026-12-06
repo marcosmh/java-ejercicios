@@ -18,7 +18,6 @@ public class GestorVacunacion {
     /**
      * Valida y registra una vacunacion si la CURP no esta registrada.
      *
-     * @param registro datos de la vacunacion que se desea registrar
      */
     public void registrar(RegistroVacunacion registro) {
 
@@ -40,8 +39,6 @@ public class GestorVacunacion {
     /**
      * Verifica que el registro contenga los datos obligatorios.
      *
-     * @param r registro que se debe validar
-     * @throws DatosInvalidosException si falta algun dato obligatorio o es invalido
      */
     private void validarRegistro(RegistroVacunacion r) throws DatosInvalidosException {
 
@@ -65,7 +62,6 @@ public class GestorVacunacion {
     /**
      * Guarda un registro en el archivo de vacunados.
      *
-     * @param registro datos de la vacunacion que se almacenaran
      */
     public void guardarRegistro(RegistroVacunacion registro) {
         File archivo = new File(ARCHIVO);
@@ -123,8 +119,6 @@ public class GestorVacunacion {
     /**
      * Comprueba si una CURP ya existe en el archivo.
      *
-     * @param curp CURP que se desea buscar
-     * @return true si la CURP existe; false en caso contrario
      */
     private boolean existeCurp(String curp) {
 
@@ -153,7 +147,6 @@ public class GestorVacunacion {
     /**
      * Busca un registro por CURP y lo muestra por consola.
      *
-     * @param curp CURP del registro que se desea encontrar
      */
     public void buscarPorCurp(
             String curp) {

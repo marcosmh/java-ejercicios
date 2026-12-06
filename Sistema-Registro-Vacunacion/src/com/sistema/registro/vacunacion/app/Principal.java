@@ -51,9 +51,6 @@ public class Principal {
     /**
      * Lee la opcion seleccionada y ejecuta la operacion correspondiente.
      *
-     * @param teclado lector utilizado para obtener los datos ingresados por el usuario
-     * @param gestor administrador encargado de procesar los registros de vacunacion
-     * @return opcion seleccionada por el usuario
      */
     private static int opcionesMenu(Scanner teclado, GestorVacunacion gestor) {
         int opcion;

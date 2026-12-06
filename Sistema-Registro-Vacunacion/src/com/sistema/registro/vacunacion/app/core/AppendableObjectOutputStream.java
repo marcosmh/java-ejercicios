@@ -22,7 +22,6 @@ public class AppendableObjectOutputStream extends ObjectOutputStream {
     /**
      * Omite la escritura de la cabecera del flujo para continuar una secuencia existente.
      *
-     * @throws IOException si ocurre un error al reiniciar el estado del flujo
      */
     @Override
     protected void writeStreamHeader() throws IOException {
