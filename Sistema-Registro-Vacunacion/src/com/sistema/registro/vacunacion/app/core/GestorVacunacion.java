@@ -138,9 +138,12 @@ public class GestorVacunacion {
             }
 
         } catch (EOFException e) {
+            System.out.println("Error:" + e.getMessage());
             return false;
         } catch (Exception e) {
+            System.out.println("Error:" + e.getMessage());
             return false;
+
         }
     }
 

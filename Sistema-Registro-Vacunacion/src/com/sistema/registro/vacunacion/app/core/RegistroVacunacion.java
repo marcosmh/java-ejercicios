@@ -24,10 +24,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Crea un registro con todos sus datos.
      *
-     * @param curp CURP de la persona vacunada
-     * @param nombreCompleto nombre completo de la persona vacunada
-     * @param edad edad de la persona vacunada
-     * @param tipoVacuna vacuna aplicada
      */
     public RegistroVacunacion(String curp, String nombreCompleto, int edad, String tipoVacuna) {
         this.curp = curp;
@@ -39,7 +35,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Obtiene la CURP registrada.
      *
-     * @return CURP de la persona vacunada
      */
     public String getCurp() {
         return curp;
@@ -48,7 +43,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Establece la CURP registrada.
      *
-     * @param curp CURP de la persona vacunada
      */
     public void setCurp(String curp) {
         this.curp = curp;
@@ -57,7 +51,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Obtiene el nombre completo registrado.
      *
-     * @return nombre completo de la persona vacunada
      */
     public String getNombreCompleto() {
         return nombreCompleto;
@@ -66,7 +59,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Establece el nombre completo registrado.
      *
-     * @param nombreCompleto nombre completo de la persona vacunada
      */
     public void setNombreCompleto(String nombreCompleto) {
         this.nombreCompleto = nombreCompleto;
@@ -75,7 +67,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Obtiene la edad registrada.
      *
-     * @return edad de la persona vacunada
      */
     public int getEdad() {
         return edad;
@@ -84,7 +75,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Establece la edad registrada.
      *
-     * @param edad edad de la persona vacunada
      */
     public void setEdad(int edad) {
         this.edad = edad;
@@ -93,7 +83,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Obtiene el tipo de vacuna registrada.
      *
-     * @return nombre de la vacuna aplicada
      */
     public String getTipoVacuna() {
         return tipoVacuna;
@@ -102,7 +91,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Establece el tipo de vacuna registrada.
      *
-     * @param tipoVacuna nombre de la vacuna aplicada
      */
     public void setTipoVacuna(String tipoVacuna) {
         this.tipoVacuna = tipoVacuna;
@@ -111,7 +99,6 @@ public class RegistroVacunacion implements Serializable {
     /**
      * Devuelve una representacion legible de los datos del registro.
      *
-     * @return cadena con la CURP, el nombre, la edad y la vacuna
      */
     @Override
     public String toString() {
